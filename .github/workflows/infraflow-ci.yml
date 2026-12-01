@@ -11,17 +11,17 @@ permissions:
 jobs:
   governance-gate:
     name: "InfraFlow Governance Gate"
-    uses: TM-threemavithana/infraflow/.github/workflows/reusable-tf-governance.yml@be51718f06a2662099500a710e93e6e8201b4f1c
+    uses: TM-threemavithana/infraflow/.github/workflows/reusable-tf-governance.yml@77484547406bee062a58ab7a6c18b07d0ed45379
     with:
       config-file: "infraflow.config.yaml"
       working-directory: "."
-      platform-sha: "be51718f06a2662099500a710e93e6e8201b4f1c"
+      platform-sha: "77484547406bee062a58ab7a6c18b07d0ed45379"
       expected-adapter: "gcp"
 
   gcp-speculative-plan:
     name: "GCP Speculative Plan (Cloud-Free)"
     needs: [governance-gate]
-    uses: TM-threemavithana/infraflow/.github/workflows/reusable-tf-gcp.yml@be51718f06a2662099500a710e93e6e8201b4f1c
+    uses: TM-threemavithana/infraflow/.github/workflows/reusable-tf-gcp.yml@77484547406bee062a58ab7a6c18b07d0ed45379
     with:
       gcp-project-id: "infraflow-data-dev-01"
       gcp-region: "us-central1"
